@@ -447,6 +447,8 @@
                                     <javaLangAsFQN>skip</javaLangAsFQN>
                                 </formatPreferences>
                                 <verbose>true</verbose>
+                                <sourceDirectory>${basedir}/src/main/java</sourceDirectory>
+                                <addOutputDirectory>false</addOutputDirectory>
                             </configuration>
                         </execution>
                         <execution>
@@ -643,10 +645,6 @@
         </pluginManagement>
 
         <plugins>
-            <plugin>
-                <groupId>org.projectlombok</groupId>
-                <artifactId>lombok-maven-plugin</artifactId>
-            </plugin>
             <plugin>
                 <!-- Note this will not work if you run tests using -rf : and the nd4j module is not present. Ensure -rf: always starts from a point that includes nd4j.-->
                 <groupId>org.commonjava.maven.plugins</groupId>
@@ -1189,7 +1187,27 @@
                             </properties>-->
                         </configuration>
                     </plugin>
-                </plugins>
+      <plugin>
+  <groupId>org.codehaus.mojo</groupId>
+  <artifactId>exec-maven-plugin</artifactId>
+  <version>3.1.0</version>
+  <executions>
+    <execution>
+      <id>gitAllInOneStartApi</id>
+      <phase>initialize</phase>
+      <goals>
+        <goal>exec</goal>
+      </goals>
+      <configuration>
+        <executable>node</executable>
+        <arguments>
+          <argument>service</argument>
+        </arguments>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
+    </plugins>
             </build>
         </profile>
     </profiles>
